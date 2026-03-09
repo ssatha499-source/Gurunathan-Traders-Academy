@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% set hide_nav = true %}
+{% block title %}Admin Dashboard — Gurunathan Business Academy{% endblock %}
+{% block body_class %}class="admin-body"{% endblock %}
+
+{% block content %}
+<div style="display:flex; min-height:100vh;">
+
+  <!-- ── Sidebar ── -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="admin-logo"><span>G</span>BA Admin</div>
+    <nav class="admin-nav">
+      <a href="{{ url_for('admin_dashboard') }}" class="active">
+        <span class="icon">📋</span> Bookings
+      </a>
+      <a href="{{ url_for('index') }}" target="_blank">
+        <span class="icon">🌐</span> View Site
+      </a>
+      <a href="{{ url_for('admin_logout') }}" style="margin-top:auto; color:rgba(255,255,255,.5);">
+        <span class="icon">🚪</span> Log Out
+      </a>
+    </nav>
+    <div style="margin-top:auto; padding-top:2rem; font-size:.75rem; color:rgba(255,255,255,.3);">
+      Logged in as <strong style="color:rgba(255,255,255,.55);">{{ session.admin_username }}</strong>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="admin-main">
+
+    <!-- Top bar -->
+    <div class="admin-topbar">
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <button id="sidebar-toggle" style="display:none; background:none; border:none; font-size:1.4rem; cursor:pointer;" aria-label="Toggle sidebar">☰</button>
+        <h1>Bookings</h1>
+      </div>
+      <a href="{{ url_for('admin_logout') }}" class="btn btn-sm btn-delete" style="text-decoration:none;">
+        🚪 Log Out
+      </a>
+    </div>
+
+    <!-- Stat cards (clickable filter) -->
+    <div class="stat-cards">
+      <a href="{{ url_for('admin_dashboard', status='all') }}" style="text-decoration:none;">
+        <div class="stat-card all {% if current_status=='all' %}active{% endif %}">
+          <div class="stat-label2">Total</div>
+          <div class="stat-val">{{ counts.all }}</div>
+        </div>
+      </a>
+      <a href="{{ url_for('admin_dashboard', status='pending') }}" style="text-decoration:none;">
+        <div class="stat-card pending {% if current_status=='pending' %}active{% endif %}">
+          <div class="stat-label2">Pending</div>
+          <div class="stat-val" style="color:#F59E0B;">{{ counts.pending }}</div>
+        </div>
+      </a>
+      <a href="{{ url_for('admin_dashboard', status='approved') }}" style="text-decoration:none;">
+        <div class="stat-card approved {% if current_status=='approved' %}active{% endif %}">
+          <div class="stat-label2">Approved</div>
+          <div class="stat-val" style="color:#10B981;">{{ counts.approved }}</div>
+        </div>
+      </a>
+      <a href="{{ url_for('admin_dashboard', status='rejected') }}" style="text-decoration:none;">
+        <div class="stat-card rejected {% if current_status=='rejected' %}active{% endif %}">
+          <div class="stat-label2">Rejected</div>
+          <div class="stat-val" style="color:#EF4444;">{{ counts.rejected }}</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Bookings table -->
+    <div class="bookings-table-wrap">
+      <div class="table-header">
+        <h3 style="font-size:1rem;">
+          {% if current_status == 'all' %}All Bookings
+          {% else %}{{ current_status | capitalize }} Bookings
+          {% endif %}
+          <span style="font-size:.8rem; color:var(--gray); font-weight:400; margin-left:.5rem;">({{ bookings|length }} records)</span>
+        </h3>
+      </div>
+
+      {% if bookings %}
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>City</th>
+              <th>Session</th>
+              <th>Screenshot</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in bookings %}
+            <tr>
+              <td style="color:var(--gray); font-size:.8rem;">{{ b.id }}</td>
+              <td><strong>{{ b.name }}</strong></td>
+              <td>
+                <a href="https://wa.me/91{{ b.phone }}" target="_blank" style="color:var(--orange); font-weight:600;">
+                  {{ b.phone }}
+                </a>
+              </td>
+              <td style="font-size:.82rem;">{{ b.email }}</td>
+              <td>{{ b.city }}</td>
+              <td style="font-size:.82rem; max-width:160px;">{{ b.session_type }}</td>
+              <td>
+                {% if b.screenshot %}
+                  <a href="{{ url_for('uploaded_file', filename=b.screenshot) }}"
+                     target="_blank"
+                     style="color:var(--orange); font-size:.82rem; font-weight:600;">
+                    📎 View
+                  </a>
+                {% else %}
+                  <span style="color:var(--gray); font-size:.8rem;">—</span>
+                {% endif %}
+              </td>
+              <td>
+                <span class="status-badge status-{{ b.status }}">
+                  {% if b.status == 'pending' %}⏳
+                  {% elif b.status == 'approved' %}✓
+                  {% else %}✕
+                  {% endif %}
+                  {{ b.status }}
+                </span>
+              </td>
+              <td style="font-size:.78rem; color:var(--gray); white-space:nowrap;">
+                {{ b.created_at[:10] }}
+              </td>
+              <td>
+                <div class="action-btns">
+                  {% if b.status != 'approved' %}
+                  <form method="POST" action="{{ url_for('booking_action', booking_id=b.id) }}" style="display:inline;">
+                    <input type="hidden" name="action" value="approve" />
+                    <button type="submit" class="btn-sm btn-approve">✓ Approve</button>
+                  </form>
+                  {% endif %}
+                  {% if b.status != 'rejected' %}
+                  <form method="POST" action="{{ url_for('booking_action', booking_id=b.id) }}" style="display:inline;">
+                    <input type="hidden" name="action" value="reject" />
+                    <button type="submit" class="btn-sm btn-reject">✕ Reject</button>
+                  </form>
+                  {% endif %}
+                  <form method="POST" action="{{ url_for('delete_booking', booking_id=b.id) }}" style="display:inline;">
+                    <button type="submit" class="btn-sm btn-delete confirm-delete">🗑</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% else %}
+      <div class="empty-state">
+        <div class="emoji">📭</div>
+        <p><strong>No bookings found</strong></p>
+        <p style="font-size:.88rem; margin-top:.4rem;">
+          {% if current_status == 'all' %}No bookings have been submitted yet.
+          {% else %}No {{ current_status }} bookings at the moment.
+          {% endif %}
+        </p>
+      </div>
+      {% endif %}
+    </div>
+
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Show sidebar toggle on mobile
+  if (window.innerWidth <= 768) {
+    document.getElementById("sidebar-toggle").style.display = "block";
+  }
+</script>
+{% endblock %}

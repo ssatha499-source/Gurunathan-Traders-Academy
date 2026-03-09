@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Topics — Gurunathan Business Academy{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <span class="section-tag">Business Curriculum</span>
+    <h1>What You Will Learn</h1>
+    <p>7 powerful topics drawn from 20+ years of real retail shop experience</p>
+  </div>
+</div>
+
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+
+    <div class="topics-grid">
+
+      <!-- 1 -->
+      <div class="topic-card">
+        <div class="topic-icon">🧠</div>
+        <h3>Customer Psychology</h3>
+        <p>
+          Understand how customers think when they walk into your shop.
+          Learn what triggers buying decisions, how to read body language,
+          and how to position products so customers feel compelled to buy.
+        </p>
+        <span class="topic-tag">Sales</span>
+      </div>
+
+      <!-- 2 -->
+      <div class="topic-card">
+        <div class="topic-icon">😤</div>
+        <h3>Handling Angry Customers</h3>
+        <p>
+          Real scripts and calming techniques to handle difficult situations without
+          losing the customer or your reputation. Turn complaints into loyalty through
+          the right words and attitude.
+        </p>
+        <span class="topic-tag">Customer Relations</span>
+      </div>
+
+      <!-- 3 -->
+      <div class="topic-card">
+        <div class="topic-icon">📈</div>
+        <h3>Increasing Shop Sales</h3>
+        <p>
+          Practical daily habits to boost shop sales: product placement, cross-selling,
+          bundling strategies, peak hour tactics, and how to convert every visitor into a buyer.
+        </p>
+        <span class="topic-tag">Sales</span>
+      </div>
+
+      <!-- 4 -->
+      <div class="topic-card">
+        <div class="topic-icon">🏗️</div>
+        <h3>Getting Contractor Clients</h3>
+        <p>
+          How to identify, approach, and lock in construction contractors as long-term bulk
+          buyers. Learn the exact pitch and follow-up system that brings recurring big orders.
+        </p>
+        <span class="topic-tag">Growth</span>
+      </div>
+
+      <!-- 5 -->
+      <div class="topic-card">
+        <div class="topic-icon">📣</div>
+        <h3>Local Marketing Strategies</h3>
+        <p>
+          Zero-budget and low-budget marketing tactics that work for village and small-town
+          shops — WhatsApp marketing, word-of-mouth systems, local signage, and referral programs.
+        </p>
+        <span class="topic-tag">Marketing</span>
+      </div>
+
+      <!-- 6 -->
+      <div class="topic-card">
+        <div class="topic-icon">🤝</div>
+        <h3>Supplier Negotiation</h3>
+        <p>
+          How to negotiate better prices, longer credit periods, and priority stock from suppliers.
+          Learn when to push and when to build long-term goodwill for mutual benefit.
+        </p>
+        <span class="topic-tag">Operations</span>
+      </div>
+
+      <!-- 7 -->
+      <div class="topic-card">
+        <div class="topic-icon">💰</div>
+        <h3>Retail Pricing Strategy</h3>
+        <p>
+          Set prices that maximise profit without losing customers. Learn mark-up formulas,
+          discount psychology, seasonal pricing, and how to price against competitors in your
+          local market.
+        </p>
+        <span class="topic-tag">Finance</span>
+      </div>
+
+      <!-- Bonus -->
+      <div class="topic-card" style="border: 2px solid var(--orange); background: rgba(244,116,43,.04);">
+        <div class="topic-icon">🎁</div>
+        <h3>Bonus: Daily Shop Management</h3>
+        <p>
+          A complete framework for managing your shop every single day — opening routines,
+          inventory checks, staff communication, closing procedures, and daily cash reconciliation.
+        </p>
+        <span class="topic-tag" style="background:var(--orange); color:white;">Bonus</span>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center; margin-top:4rem;">
+      <p style="color:#4A5568; margin-bottom:1.5rem; font-size:1.05rem;">
+        All topics are taught in Tamil with real examples from Gurunathan's own shop.
+      </p>
+      <a href="{{ url_for('book') }}" class="btn btn-primary" style="font-size:1rem; padding:.9rem 2.2rem;">
+        📅 Book a Session to Learn All This
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<footer>
+  <p>© 2025 <strong>Gurunathan Business Academy</strong>. All rights reserved.</p>
+</footer>
+
+{% endblock %}

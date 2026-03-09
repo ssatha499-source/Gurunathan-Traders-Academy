@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Payment — Gurunathan Business Academy{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <span class="section-tag">Step 2 of 2</span>
+    <h1>Complete Your Payment</h1>
+    <p>Scan the QR code, pay, and upload your screenshot to confirm your booking</p>
+  </div>
+</div>
+
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="payment-grid">
+
+      <!-- LEFT: QR + UPI Instructions -->
+      <div class="payment-card">
+        <h3 style="margin-bottom:1.5rem;">Pay via UPI</h3>
+
+        <!-- QR code placeholder — replace src with your real QR image -->
+        <div class="qr-box">
+          <div>
+            <div style="font-size:2.5rem; margin-bottom:.5rem;">📱</div>
+            <strong style="color:var(--navy); display:block; margin-bottom:.25rem;">UPI QR Code</strong>
+            Replace this with your<br/>actual QR code image.<br/>
+            <small style="color:var(--orange);">(See README)</small>
+          </div>
+        </div>
+
+        <!-- UPI ID -->
+        <div class="upi-id" id="upi-id" data-upi="gurunathan@upi" title="Click to copy">
+          📋 gurunathan@upi &nbsp; (tap to copy)
+        </div>
+
+        <!-- Steps -->
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <strong>Open any UPI app</strong>
+              <span>PhonePe, GPay, Paytm, BHIM, etc.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <strong>Scan the QR code above</strong>
+              <span>Or enter the UPI ID manually</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <strong>Pay the session fee</strong>
+              <span>Enter the exact amount for your selected session</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-text">
+              <strong>Take a screenshot</strong>
+              <span>Screenshot the payment success screen</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-text">
+              <strong>Upload &amp; submit below</strong>
+              <span>We'll confirm your booking within 24 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Booking Summary + Upload Form -->
+      <div>
+        <div class="payment-card" style="margin-bottom:1.5rem;">
+          <h3 style="margin-bottom:1.25rem;">Booking Summary</h3>
+          <div class="booking-summary">
+            <h4>Your Details</h4>
+            <div class="summary-row"><span>Name</span>       <strong>{{ booking.name }}</strong></div>
+            <div class="summary-row"><span>Phone</span>      <strong>{{ booking.phone }}</strong></div>
+            <div class="summary-row"><span>Email</span>      <strong>{{ booking.email }}</strong></div>
+            <div class="summary-row"><span>City</span>       <strong>{{ booking.city }}</strong></div>
+            <div class="summary-row"><span>Session</span>    <strong>{{ booking.session_type }}</strong></div>
+            <div class="summary-row" style="border-top:1px dashed rgba(13,27,42,.15); padding-top:.6rem; margin-top:.4rem;">
+              <span>Amount</span>
+              <strong style="color:var(--orange); font-size:1.1rem;">
+                {% if booking.session_type == '1 Hour Consultation' %}₹500
+                {% elif booking.session_type == 'Group Workshop' %}₹300
+                {% else %}₹999
+                {% endif %}
+              </strong>
+            </div>
+          </div>
+          <a href="{{ url_for('book') }}" style="font-size:.82rem; color:var(--orange); font-weight:600;">
+            ← Edit Details
+          </a>
+        </div>
+
+        <div class="payment-card">
+          <h3 style="margin-bottom:.6rem;">Upload Payment Screenshot</h3>
+          <p style="font-size:.88rem; color:#6B7A8D; margin-bottom:1.5rem;">
+            Upload a screenshot of your UPI payment confirmation to complete your booking.
+          </p>
+
+          <form id="payment-form" method="POST" action="{{ url_for('payment') }}" enctype="multipart/form-data">
+
+            <div id="upload-area" class="file-upload-area" role="button" tabindex="0">
+              <input type="file" id="screenshot" name="screenshot" accept="image/*,.pdf" required />
+              <div class="upload-icon">📂</div>
+              <div class="upload-text">
+                <strong>Click or drag &amp; drop your screenshot</strong>
+                <span>PNG, JPG, GIF, WebP, PDF — max 5 MB</span>
+              </div>
+            </div>
+            <div id="file-preview"></div>
+            <span id="file-error" style="display:none; font-size:.78rem; color:#991B1B; margin-top:.4rem;"></span>
+
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:1.5rem; font-size:1rem; padding:1rem;">
+              ✅ Submit Booking
+            </button>
+
+            <p style="text-align:center; font-size:.78rem; color:var(--gray); margin-top:1rem;">
+              Your booking will be reviewed and confirmed via phone/email within 24 hours.
+            </p>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <strong>Gurunathan Business Academy</strong>. All rights reserved.</p>
+</footer>
+
+{% endblock %}

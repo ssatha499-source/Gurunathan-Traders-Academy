@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% block title %}Gurunathan Business Academy — Learn Real Business Skills{% endblock %}
+
+{% block content %}
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div class="hero-left">
+        <div class="hero-badge">🏪 Real Shop · Real Lessons · Real Growth</div>
+        <h1>Master <em>Practical</em><br/>Business Skills</h1>
+        <p class="hero-sub">
+          Learn directly from Gurunathan — a hardware, plumbing &amp; electrical shop owner
+          with 20+ years of real business experience in Tamil Nadu.
+          No theory. Only what truly works.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num" data-target="20" data-suffix="+">0+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="500" data-suffix="+">0+</div>
+            <div class="stat-label">Students Trained</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="98" data-suffix="%">0%</div>
+            <div class="stat-label">Satisfaction Rate</div>
+          </div>
+        </div>
+
+        <div class="hero-btns">
+          <a href="{{ url_for('book') }}"   class="btn btn-primary">📅 Book a Session</a>
+          <a href="{{ url_for('topics') }}" class="btn btn-outline">📚 View Topics</a>
+        </div>
+      </div>
+
+      <div class="hero-img-wrap">
+        <div class="hero-card">
+          <div class="teacher-avatar">G</div>
+          <h3>Gurunathan</h3>
+          <p>Hardware &amp; Retail Business Expert</p>
+          <div class="experience-badge">🏆 20+ Years of Real Business Experience</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════ -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-img-box">
+        <div class="about-icon-row">
+          <div class="about-icon">🔧</div>
+          <div class="about-icon">💡</div>
+          <div class="about-icon">🚿</div>
+        </div>
+        <h3>Gurunathan</h3>
+        <p>
+          Owner of a thriving hardware, plumbing, and electrical supply store in Tamil Nadu.
+          He started with nothing and built a loyal customer base of households,
+          contractors, and construction clients over two decades.
+        </p>
+        <div class="about-years">
+          <div class="year-stat">
+            <div class="year-num">20+</div>
+            <div class="year-label">Years in Business</div>
+          </div>
+          <div class="year-stat">
+            <div class="year-num">500+</div>
+            <div class="year-label">Students Helped</div>
+          </div>
+          <div class="year-stat">
+            <div class="year-num">3x</div>
+            <div class="year-label">Revenue Multiplier</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="section-tag">About the Teacher</span>
+        <h2>Not a Professor.<br/>A Real Shopkeeper.</h2>
+        <p>
+          Gurunathan learned business the hard way — managing inventory, negotiating with suppliers,
+          dealing with late payments, winning contractor clients, and surviving slow seasons.
+          Every lesson he teaches is battle-tested from real life.
+        </p>
+        <p>
+          His goal is simple: help other small shop owners, village entrepreneurs, and aspiring
+          retail business owners grow their income using practical, easy-to-apply strategies.
+        </p>
+        <ul class="check-list">
+          <li>Ran a hardware &amp; plumbing store for 20+ years</li>
+          <li>Built relationships with 50+ suppliers &amp; contractors</li>
+          <li>Tripled shop revenue using simple local marketing tactics</li>
+          <li>Trains shop owners across Tamil Nadu villages</li>
+          <li>Teaches in Tamil — clear, simple, and relatable</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     WHAT YOU'LL LEARN
+══════════════════════════════════════════════ -->
+<section class="benefits section" id="learn">
+  <div class="container">
+    <div style="text-align:center; max-width:600px; margin:0 auto 1rem;">
+      <span class="section-tag">What You Will Learn</span>
+      <h2>Practical Skills for<br/>Real Business Growth</h2>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">👥</div>
+        <h3>Get More Customers</h3>
+        <p>Discover exactly how to attract new customers to your shop using low-cost, high-impact local strategies that work in Indian villages and small towns.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💬</div>
+        <h3>Talk &amp; Negotiate Better</h3>
+        <p>Learn the right words to use with customers to close more sales, avoid giving unnecessary discounts, and build trust instantly.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">😤</div>
+        <h3>Handle Difficult Customers</h3>
+        <p>Real techniques to calm angry customers, resolve complaints professionally, and turn unhappy buyers into loyal, long-term clients.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📈</div>
+        <h3>Increase Daily Sales</h3>
+        <p>Simple pricing, upselling, and product placement strategies that can increase your daily shop earnings by 30–50% without heavy investment.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🤝</div>
+        <h3>Supplier Relationships</h3>
+        <p>How to negotiate better credit terms, get priority stock, and build win-win relationships with your suppliers so your business never runs dry.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏗️</div>
+        <h3>Win Contractor Clients</h3>
+        <p>Step-by-step strategy to attract construction contractors and builders as regular bulk buyers — the highest-value customers for hardware shops.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     CTA BANNER
+══════════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Ready to Grow Your Shop?</h2>
+    <p>Book a personal consultation session with Gurunathan and get a customised business plan for your shop.</p>
+    <a href="{{ url_for('book') }}" class="btn btn-primary" style="font-size:1.05rem; padding:1rem 2.5rem;">
+      📅 Book Your Session Now
+    </a>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════ -->
+<section class="testimonials section">
+  <div class="container">
+    <div style="text-align:center; max-width:560px; margin:0 auto;">
+      <span class="section-tag">Success Stories</span>
+      <h2>What Our Students Say</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"After attending Gurunathan's session, I started talking to contractors differently. Within 2 months, I had 3 regular contractor clients placing bulk orders. My monthly sales doubled!"</blockquote>
+        <div class="testi-author">
+          <div class="author-avatar">R</div>
+          <div class="author-info">
+            <div class="name">Rajan K.</div>
+            <div class="role">Hardware Shop Owner, Villupuram</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The session on dealing with angry customers changed everything. Now I handle complaints calmly and most of those customers come back. Very practical and very useful."</blockquote>
+        <div class="testi-author">
+          <div class="author-avatar">M</div>
+          <div class="author-info">
+            <div class="name">Murugan S.</div>
+            <div class="role">Electrical Store Owner, Cuddalore</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I learned how to arrange my shop products and use simple WhatsApp marketing. My daily foot traffic increased by 40% in just 6 weeks. Worth every rupee!"</blockquote>
+        <div class="testi-author">
+          <div class="author-avatar">P</div>
+          <div class="author-info">
+            <div class="name">Priya T.</div>
+            <div class="role">Plumbing Supplies Shop, Salem</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════ -->
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="section-tag">Get in Touch</span>
+        <h2>Have Questions?<br/>Let's Talk.</h2>
+        <p>
+          Reach out to us directly via phone, WhatsApp, or email.
+          We are happy to help you choose the right session for your business needs.
+        </p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <strong>Phone / WhatsApp</strong>
+              <span>+91 98765 43210</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <strong>Email</strong>
+              <span>gurunathan.academy@gmail.com</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <strong>Location</strong>
+              <span>Kallakurichi, Tamil Nadu, India</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div>
+              <strong>Available Hours</strong>
+              <span>Mon–Sat, 9:00 AM – 7:00 PM IST</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="background:var(--white); border-radius:20px; padding:2.5rem; box-shadow:var(--shadow); border:1px solid rgba(13,27,42,.07);">
+          <span class="section-tag">Quick Book</span>
+          <h3 style="margin-bottom:1rem; font-size:1.4rem;">Start Your Journey</h3>
+          <p style="color:#4A5568; font-size:.9rem; line-height:1.75; margin-bottom:1.75rem;">
+            Ready to transform your business? Book a consultation session and get personalised
+            advice for your specific shop and market.
+          </p>
+          <a href="{{ url_for('book') }}" class="btn btn-primary btn-full" style="margin-bottom:1rem;">
+            📅 Book a Session
+          </a>
+          <a href="{{ url_for('topics') }}" class="btn btn-navy btn-full">
+            📚 Browse Topics First
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer>
+  <p>© {{ 2025 }} <strong>Gurunathan Business Academy</strong>. All rights reserved. | Built with ❤️ in Tamil Nadu</p>
+</footer>
+
+{% endblock %}

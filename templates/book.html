@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Book a Session — Gurunathan Business Academy{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <span class="section-tag">Book Now</span>
+    <h1>Book Your Session</h1>
+    <p>Fill in your details and choose the session that's right for you</p>
+  </div>
+</div>
+
+<section class="form-section section">
+  <div class="container">
+    <div class="form-card">
+
+      <h2 style="margin-bottom:.4rem; font-size:1.7rem;">Your Details</h2>
+      <p style="color:#6B7A8D; font-size:.9rem; margin-bottom:2rem;">
+        All fields are required. We'll contact you within 24 hours to confirm your session.
+      </p>
+
+      <form id="book-form" method="POST" action="{{ url_for('book') }}" novalidate>
+
+        <!-- Name + Phone -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Full Name <span>*</span></label>
+            <input
+              class="form-input" type="text" id="name" name="name"
+              placeholder="e.g. Rajan Kumar"
+              value="{{ form_data.get('name', '') }}"
+              required autocomplete="name"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number <span>*</span></label>
+            <input
+              class="form-input" type="tel" id="phone" name="phone"
+              placeholder="e.g. 9876543210"
+              value="{{ form_data.get('phone', '') }}"
+              required autocomplete="tel"
+            />
+            <span id="phone-error" style="display:none; font-size:.78rem; color:#991B1B; margin-top:.3rem;"></span>
+          </div>
+        </div>
+
+        <!-- Email + City -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address <span>*</span></label>
+            <input
+              class="form-input" type="email" id="email" name="email"
+              placeholder="you@example.com"
+              value="{{ form_data.get('email', '') }}"
+              required autocomplete="email"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="city">City / Town <span>*</span></label>
+            <input
+              class="form-input" type="text" id="city" name="city"
+              placeholder="e.g. Kallakurichi"
+              value="{{ form_data.get('city', '') }}"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Session Type -->
+        <div class="form-group">
+          <label class="form-label">Session Type <span>*</span></label>
+          <p class="form-hint" style="margin-bottom:.85rem;">Select the session that best fits your needs</p>
+
+          <div class="session-cards">
+
+            <div>
+              <input class="session-radio" type="radio" id="sess1" name="session_type"
+                     value="1 Hour Consultation"
+                     {% if form_data.get('session_type') == '1 Hour Consultation' %}checked{% endif %} />
+              <label class="session-label" for="sess1">
+                <div class="session-icon">⏱️</div>
+                <div class="session-info">
+                  <strong>1 Hour Consultation</strong>
+                  <small>Focused advice on your specific business problem. 1-on-1 with Gurunathan.</small>
+                </div>
+                <div class="session-price">₹500</div>
+              </label>
+            </div>
+
+            <div>
+              <input class="session-radio" type="radio" id="sess2" name="session_type"
+                     value="Group Workshop"
+                     {% if form_data.get('session_type') == 'Group Workshop' %}checked{% endif %} />
+              <label class="session-label" for="sess2">
+                <div class="session-icon">👨‍👩‍👧‍👦</div>
+                <div class="session-info">
+                  <strong>Group Workshop</strong>
+                  <small>Half-day workshop with 5–10 participants. Interactive, practical, and affordable.</small>
+                </div>
+                <div class="session-price">₹300</div>
+              </label>
+            </div>
+
+            <div>
+              <input class="session-radio" type="radio" id="sess3" name="session_type"
+                     value="Retail Shop Business Training"
+                     {% if form_data.get('session_type') == 'Retail Shop Business Training' %}checked{% endif %} />
+              <label class="session-label" for="sess3">
+                <div class="session-icon">🏪</div>
+                <div class="session-info">
+                  <strong>Retail Shop Business Training</strong>
+                  <small>Full-day deep-dive covering all 7 topics. Complete transformation for your shop.</small>
+                </div>
+                <div class="session-price">₹999</div>
+              </label>
+            </div>
+
+          </div>
+          <span id="session-error" style="display:none; font-size:.78rem; color:#991B1B; margin-top:.5rem;"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:.5rem; font-size:1rem; padding:1rem;">
+          Continue to Payment →
+        </button>
+
+        <p style="text-align:center; font-size:.8rem; color:var(--gray); margin-top:1rem;">
+          🔒 Your information is secure and will never be shared.
+        </p>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <strong>Gurunathan Business Academy</strong>. All rights reserved.</p>
+</footer>
+
+{% endblock %}

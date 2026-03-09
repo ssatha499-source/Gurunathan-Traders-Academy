@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{% block title %}GT Academy{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav style="background:#0D1B2A;padding:15px;">
+<a href="/" style="color:white;margin-right:20px;">Home</a>
+<a href="/topics" style="color:white;margin-right:20px;">Topics</a>
+<a href="/book" style="color:white;">Book Session</a>
+</nav>
+
+<div style="padding:40px;">
+{% block content %}
+{% endblock %}
+</div>
+
+</body>
+</html>
